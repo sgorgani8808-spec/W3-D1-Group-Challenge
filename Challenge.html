@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Persian Lunch or Dinner Recipes</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{--brand:#2563eb;--accent:#10b981;--text:#1f2937;--bg:#f8fafc;--card:#fff;--line:#e5e7eb}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:800px;margin:32px auto;padding:0 16px}
+    h1{margin:.2rem 0 1rem}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+    .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    select,button{font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+    button{background:var(--brand);color:#fff;border-color:#1e40af;cursor:pointer}
+    button:hover{filter:brightness(1.05)}
+    h2{margin:.4rem 0}
+    ol{margin:.3rem 0 0 1.25rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Persian Recipes: Lunch or Dinner</h1>
+
+    <div class="panel">
+      <div class="controls">
+        <label for="time">Choose time:</label>
+        <select id="time">
+          <option value="Noon">Noon</option>
+          <option value="Sunset">Sunset</option>
+        </select>
+        <button id="show">Show Recipe</button>
+      </div>
+
+      <div id="output"></div>
+    </div>
+  </div>
+
+  <script>
+    const lunch = {
+      title: "Lunch: Kuku Sabzi Sandwich (Persian Herb Frittata)",
+      steps: [
+        "Finely chop herbs: parsley, cilantro, dill, scallions (about 4 cups packed).",
+        "Whisk 6 eggs with 1 tsp salt, 1/2 tsp pepper, 1 tsp turmeric; fold in herbs, 2 tbsp chopped walnuts and 1 tbsp barberries (optional).",
+        "Heat 3 tbsp oil in a non-stick pan; pour in mixture and spread evenly.",
+        "Cover and cook on low 8 to 10 minutes; flip and cook 3 to 4 minutes more until set.",
+        "Slice and tuck into lavash or baguette with torshi/pickles and fresh herbs."
+      ]
+    };
+
+    const dinner = {
+      title: "Dinner: Ghormeh Sabzi (Herb & Beef Stew)",
+      steps: [
+        "Rinse and soak 1/2 cup dried kidney beans for at least 1 hour.",
+        "Brown 1 lb beef cubes with 1 chopped onion in 2 tbsp oil; season with salt, pepper, and 1 tsp turmeric.",
+        "In another pan, sauté 4 to 5 cups chopped herbs (parsley, cilantro, fenugreek leaves if available, scallions) in oil 8–10 minutes until dark and fragrant.",
+        "Add herbs, drained beans, and ~4 cups water to the meat; bring to a boil, then simmer covered 60–90 minutes.",
+        "Pierce 3 dried limes and add for the last 30 minutes; adjust seasoning and serve with steamed basmati rice."
+      ]
+    };
+
+    function renderRecipe(recipe) {
+      const list = recipe.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("output").innerHTML =
+        `<h2>${recipe.title}</h2><ol>${list}</ol>`;
+    }
+
+    function showByTime(timeOfDay) {
+      if (timeOfDay === "Noon") {
+        renderRecipe(lunch);
+      } else if (timeOfDay === "Sunset") {
+        renderRecipe(dinner);
+      } else {
+        document.getElementById("output").textContent =
+          "Please choose Noon or Sunset.";
+      }
+    }
+
+    document.getElementById("show").addEventListener("click", () => {
+      const time = document.getElementById("time").value;
+      showByTime(time);
+    });
+
+    const initialTime = "Noon";
+    document.getElementById("time").value = initialTime;
+    showByTime(initialTime);
+  </script>
+</body>
+</html>
